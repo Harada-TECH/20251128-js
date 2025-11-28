@@ -1,0 +1,39 @@
+@charset "utf-8";
+
+img {
+  display: block;
+
+}
+
+/* 画像全体を拡大する */
+
+.img-zoom {
+  width: 200px;
+  margin: auto;
+  transition: .4s;
+}
+
+.img-zoom:hover {
+  scale: 4;
+}
+
+/* 親要素からはみ出さないように画像を拡大する */
+
+.img-wrapper {
+  width: 500px;
+  height: 500px;
+  border: 2px solid #666;
+  overflow: hidden;
+}
+
+.img-wrapper img {
+  /* max-width: 100%; */
+  width: 500px;
+  height: 500px;
+  object-fit: cover;
+  transition: .4s;
+}
+
+.img-wrapper img:hover {
+  scale: 1.1;
+}

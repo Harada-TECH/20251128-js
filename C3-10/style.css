@@ -1,0 +1,74 @@
+@charset "utf-8";
+
+button {
+  display: block;
+  margin: 4rem;
+}
+
+/* 波紋が広がる */
+.btn-ripple {
+  padding: 1rem;
+  border: 0;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 50%;
+  color: #fff;
+  background-color: #0bd;
+  width: 80px;
+  height: 80px;
+  position: relative;
+}
+.btn-ripple::before,
+.btn-ripple::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border: 1px solid #0bd;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  animation: ripple-animation 2s linear infinite;
+}
+.btn-ripple::after {
+  animation-delay: .6s;
+}
+
+@keyframes ripple-animation {
+  0% {
+    scale: .6;
+  }
+  100% {
+    scale: 1.2;
+    opacity: 0;
+  }
+}
+
+/* クリックで波紋が広がる */
+.btn-click-ripple {
+  padding: 1rem 1.5rem;
+  border: 0;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 8px;
+  color: #fff;
+  background-color: #05b;
+  overflow: hidden;
+  position: relative;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  scale: 0;
+  background: rgba(255, 255, 255, .6);
+  animation: ripple .6s linear;
+}
+
+@keyframes ripple {
+  to {
+    scale: 2;
+    opacity: 0;
+  }
+}
